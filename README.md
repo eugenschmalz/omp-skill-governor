@@ -36,6 +36,12 @@ PYTHONPATH=src python3 -m omp_skill_governor health --skills-dir ~/.omp/agent/sk
 
 Every subcommand supports `--json` for machine-readable output.
 
+## Portability & Adapting to Other Agents
+
+- **Works out of the box (no code changes):** `scan`, `score`, and `health` operate strictly on standard Agent Skills (`SKILL.md`) directories. Point repeatable `--skills-dir` flags at Classic Pi, Claude Code, Codex CLI, OpenCode, Cursor, or Gemini CLI skill folders and pass `--no-telemetry` when OMP session logs are absent.
+- **OMP-specific seam:** `telemetry` parses OMP session JSONL `toolCall` / `read` entries referencing `skill://` URIs under `--sessions-dir`.
+- **Adapting telemetry to another agent:** Either run `score` without telemetry (`--no-telemetry`), or add a thin pre-processor that normalizes your agent's tool-call logs into `skill://` read events before calling `telemetry`.
+
 ## Documentation & Trust Pack
 
 - [Architecture](docs/architecture.md)
