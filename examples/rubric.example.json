@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "weights": {
+    "mech": 0.35,
+    "risk": 0.25,
+    "waste": 0.20,
+    "stability": 0.20
+  },
+  "thresholds": {
+    "script_go_roi": 0.45,
+    "light_script_roi": 0.25,
+    "min_delta_d": 15,
+    "oss_gate_min_build": 3,
+    "promotion_reads_30d": 5
+  },
+  "skills": {
+    "example-validator": {
+      "mech": 5,
+      "risk": 4,
+      "waste": 4,
+      "vol": 1,
+      "freq": 4,
+      "build": 2,
+      "impl_mode": "custom-stdlib",
+      "leverage": 5,
+      "d0_level": "L3",
+      "depends_on": []
+    },
+    "example-auditor": {
+      "mech": 4,
+      "risk": 4,
+      "waste": 5,
+      "vol": 1,
+      "freq": 4,
+      "build": 3,
+      "impl_mode": "custom-stdlib",
+      "leverage": 5,
+      "d0_level": "L1",
+      "depends_on": ["example-validator"]
+    },
+    "example-reasoning": {
+      "mech": 1,
+      "risk": 2,
+      "waste": 1,
+      "vol": 1,
+      "freq": 5,
+      "build": 3,
+      "impl_mode": "custom-stdlib",
+      "leverage": 3,
+      "d0_level": "L0",
+      "depends_on": []
+    }
+  }
+}
